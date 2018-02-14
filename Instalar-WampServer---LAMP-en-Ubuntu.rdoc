@@ -7,6 +7,8 @@ Solo con esto ya estará funcionando nuestro servidor local, al que podremos acc
 (1) * sudo apt-get install taksel
 (2) * sudo taksel install lamp-server
 
+
+
 Instalar Apache
 Para comenzar, instalaremos Apache.
 
