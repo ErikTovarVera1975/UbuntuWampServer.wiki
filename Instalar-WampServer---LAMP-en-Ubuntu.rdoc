@@ -1,0 +1,146 @@
+Esta instalación es muy sencilla y consta de 4 simples pasos, ya que disponemos del paquete Synaptic para realizar instalaciones. Para otros sistemas operativos puedes ver por ejemplo como instalar lamp en centos 6.4 que ya hablamos en un artículo anterior. Vamos al tema: Abrimos el Synaptic Una vez abierto vamos a Editar > Marcar paquetes por tarea… > LAMP Server. Ahí seleccionaremos instalar el LAMP Server. Instalar phpmyadmin Luego podemos instalar el paquete phpmyadmin que lo haremos desde consola con el siguiente comando:
+
+* ((*sudo apt-get install phpmyadmin*))
+
+Solo con esto ya estará funcionando nuestro servidor local, al que podremos acceder desde cualquier navegador a través de http://localhost/. Para editar el contenido web de la página podremos encontrar los archivos en /var/www.
+
+(1) * sudo apt-get install taksel
+(2) * sudo taksel install lamp-server
+
+Instalar Apache
+Para comenzar, instalaremos Apache.
+
+1. Abra la Terminal ( Aplicaciones> Accesorios> Terminal ).
+
+2. Copie / Pegue o escriba la siguiente línea de código en la Terminal y luego presione Intro:
+
+sudo apt-get install apache2
+
+3. El Terminal le preguntará su contraseña, escríbalo y luego presione enter.
+
+ 
+
+Prueba de Apache
+Para asegurarnos de que todo está instalado correctamente, ahora probaremos Apache para asegurarnos de que funciona correctamente.
+
+1. Abra cualquier navegador web y luego ingrese lo siguiente en la dirección web:
+
+http: // localhost /
+
+Debería ver una carpeta titulada  apache2-default / . Ábralo y verá un mensaje que dice "¡Funciona!" , ¡Felicidades a ti! ¡o algo así!
+
+ 
+
+Instalar PHP
+En esta parte instalaremos PHP 5.
+
+Paso 1. De nuevo abra la Terminal ( Aplicaciones> Accesorios> Terminal ).
+
+Paso 2. Copie / Pegue o escriba la siguiente línea en el terminal y presione Enter:
+
+sudo apt-get install php5 libapache2-mod-php5
+
+Paso 3. Para que PHP funcione y sea compatible con Apache, debemos reiniciar Apache. Escriba el siguiente código en Terminal para hacer esto:
+
+sudo /etc/init.d/apache2 restart
+
+ 
+
+Prueba PHP
+Para garantizar que no haya problemas con PHP, ejecutemos una prueba rápida.
+
+Paso 1. En la terminal copie / pegue o escriba la siguiente línea:
+
+sudo gedit /var/www/testphp.php
+
+Esto abrirá un archivo llamado  test php .php .
+
+ 
+
+Paso 2. Copia / pega esta línea en el archivo phptest:
+
+ 
+
+<? php phpinfo (); ?>
+
+Paso 3. Guarde y cierre el archivo.
+
+Paso 4. Ahora abra su navegador web y escriba lo siguiente en la dirección web:
+
+http: //localhost/testphp.php
+
+ 
+(Le mostrará la página que contiene toda la información sobre su php. Si tiene experiencia previa en la instalación de php en algún otro sistema operativo, debe haber visto esta página).
+
+¡Felicidades ahora ha instalado tanto Apache como PHP!
+
+ 
+
+Instalar MySQL
+Para finalizar esta guía instalaremos MySQL.
+
+Paso 1. Una vez más abra el increíble Terminal y luego copie / pegue o escriba esta línea:
+
+sudo apt-get install mysql-server
+
+Paso 2 (opcional). Para que otras computadoras en su red puedan ver el servidor que ha creado, primero debe editar la "Dirección de enlace". Comience abriendo Terminal para editar el   archivo my.cnf .
+
+gksudo gedit /etc/mysql/my.cnf
+
+Cambiar la linea
+
+bind-address = 127.0.0.1
+
+Y cambie el  127.0.0.1  a su dirección IP.
+
+(En Linux Mint 11, el propio terminal pidió la contraseña establecida, pero si no sigue el paso 3)
+
+Paso 3. Aquí es donde las cosas pueden comenzar a ser complicadas. Comience escribiendo lo siguiente en la Terminal:
+
+mysql -u root
+
+Después de copiar / pegar o escribir esta línea:
+
+mysql> SET PASSWORD PARA 'root' @ 'localhost' = PASSWORD ('yourpassword');
+
+(Asegúrese de cambiar su  contraseña  por una contraseña de su elección).
+
+Paso 4. Ahora vamos a instalar un programa llamado phpMyAdmin que es una herramienta fácil para editar sus bases de datos. Copie / pegue o escriba la siguiente línea en la Terminal:
+
+sudo apt-get install libapache2-mod-auth-mysql php5-mysql phpmyadmin
+
+Después de que se instala, nuestra siguiente tarea es hacer que PHP funcione con MySQL. Para hacer esto necesitaremos abrir un archivo titulado  php.ini . Para abrirlo, escriba lo siguiente:
+
+gksudo gedit /etc/php5/apache2/php.ini
+
+Ahora vamos a tener que descomentar la siguiente línea sacando el punto y coma ( ; ).
+
+Cambiar esta línea:
+
+; extension = mysql.so
+
+Para verse así:
+
+extension = mysql.so
+
+¡Ahora solo reinicie Apache y ya está listo! 
+
+sudo /etc/init.d/apache2 restart
+
+ 
+
+Si obtiene un error 404 al visitar http: // localhost / phpmyadmin : Deberá configurar apache2.conf para que funcione con Phpmyadmin.
+
+sudo gedit /etc/apache2/apache2.conf
+
+Incluya la siguiente línea en la parte inferior del archivo, guarde y salga.
+
+Incluye /etc/phpmyadmin/apache.conf
+
+ 
+
+Entonces solo reinicia Apache
+
+sudo /etc/init.d/apache2 restart
+
+ 
